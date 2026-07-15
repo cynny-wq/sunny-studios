@@ -1,147 +1,118 @@
-const button = document.getElementById("generateBtn");
+// =========================
+// Get HTML Elements
+// =========================
+const modal = document.getElementById("projectModal");
+const button = document.getElementById("newProject");
+const createBtn = document.getElementById("createBtn");
+const cancelBtn = document.getElementById("cancelBtn");
 
-const input = document.getElementById("storyInput");
+const projectName = document.getElementById("projectName");
+const storyType = document.getElementById("storyType");
+const ageGroup = document.getElementById("ageGroup");
+const style = document.getElementById("style");
 
-const storyList = document.getElementById("storyList");
-const episodeOutput = document.getElementById("episodeOutput");
-let stories = JSON.parse(localStorage.getItem("stories")) || [];
+const projectList = document.getElementById("projectList");
+const projectCount = document.getElementById("projectCount");
+const searchInput = document.getElementById("searchInput");
 
-displayStories();
+// =========================
+// Load Projects
+// =========================
+let projects = JSON.parse(localStorage.getItem("projects")) || [];
 
+// =========================
+// Display Projects
+// =========================
+renderProjects();
+
+// =========================
+// Open Modal
+// =========================
 button.addEventListener("click", () => {
-
-    const story = input.value.trim();
-
-    if(story===""){
-
-        alert("Please enter a story idea.");
-
-        return;
-
-    }
-
-    stories.push(story);
-
-    localStorage.setItem("stories", JSON.stringify(stories));
-
-    input.value="";
-
-    displayStories();
-
+    modal.classList.remove("hidden");
 });
 
-function displayStories(){
+// =========================
+// Close Modal
+// =========================
+cancelBtn.addEventListener("click", () => {
+    modal.classList.add("hidden");
+});
 
-    storyList.innerHTML="";
+// =========================
+// Create Project
+// =========================
+createBtn.addEventListener("click", () => {
 
-    stories.forEach((story,index)=>{
+    if (projectName.value.trim() === "") {
+        alert("Please enter a project name.");
+        return;
+    }
 
-        storyList.innerHTML +=`
+    const project = {
+        id: Date.now(),
+        title: projectName.value,
+        category: storyType.value,
+        age: ageGroup.value,
+        style: style.value
+    };
 
-        <div class="storyCard">
+    projects.push(project);
 
-            <h3>Story ${index+1}</h3>
+    localStorage.setItem("projects", JSON.stringify(projects));
 
-            <p>${story}</p>
+    renderProjects();
 
-            <button onclick="generateEpisode(${index})">
+    modal.classList.add("hidden");
 
-🎬 Generate Episode
+    projectName.value = "";
+});
 
-</button>
+// =========================
+// Render Projects
+// =========================
+function renderProjects() {
 
-<button onclick="deleteStory(${index})">
+    projectList.innerHTML = "";
 
-🗑 Delete
+    projectCount.textContent = projects.length;
 
-</button>
+    projects.forEach(project => {
+
+        projectList.innerHTML += `
+        <div class="card">
+            <h3>${project.title}</h3>
+            <p>📚 ${project.category}</p>
+            <p>👶 ${project.age}</p>
+            <p>🎨 ${project.style}</p>
         </div>
-
         `;
 
     });
 
 }
 
-function deleteStory(index){
+// =========================
+// Search
+// =========================
+if (searchInput) {
 
-    stories.splice(index,1);
+    searchInput.addEventListener("input", () => {
 
-    localStorage.setItem("stories", JSON.stringify(stories));
+        const keyword = searchInput.value.toLowerCase();
 
-    displayStories();
+        const cards = document.querySelectorAll("#projectList .card");
 
-}
-function generateEpisode(index){
+        cards.forEach(card => {
 
-    const idea = stories[index];
+            if (card.textContent.toLowerCase().includes(keyword)) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
 
-    episodeOutput.innerHTML = `
+        });
 
-    <div class="outputCard">
-
-        <h2>🎬 Episode Plan</h2>
-
-        <h3>Title</h3>
-
-        <p>${idea}</p>
-
-        <h3>Main Character</h3>
-
-        <ul>
-
-            <li>Sunny</li>
-
-            <li>Coco Teddy</li>
-
-            <li>Bubbles Bunny</li>
-
-        </ul>
-
-        <h3>Scenes</h3>
-
-        <ol>
-
-            <li>Wake up</li>
-
-            <li>Adventure begins</li>
-
-            <li>Learning moment</li>
-
-            <li>Song time</li>
-
-            <li>Happy ending</li>
-
-        </ol>
-
-        <h3>Song Theme</h3>
-
-        <p>Fun educational nursery rhyme.</p>
-
-        <h3>Video Prompt</h3>
-
-        <p>
-
-        Pixar-quality 3D animation,
-
-        colorful nursery,
-
-        expressive toddler,
-
-        warm lighting,
-
-        magical atmosphere,
-
-        educational cartoon,
-
-        cinematic camera,
-
-        ultra detailed.
-
-        </p>
-
-    </div>
-
-    `;
+    });
 
 }

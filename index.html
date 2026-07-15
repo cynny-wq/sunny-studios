@@ -8,75 +8,140 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div class="app">
 
-<nav>
-    <div class="logo">☀️ Sunny Studio</div>
+    <aside class="sidebar">
 
-    <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Projects</a></li>
-        <li><a href="#">Characters</a></li>
-        <li><a href="#">About</a></li>
-    </ul>
-</nav>
+        <h2>🌞 Sunny Studio</h2>
 
-<section class="hero">
+        <nav>
 
-    <h1>Create Amazing Kids Videos</h1>
+            <a href="#" class="active">🏠 Dashboard</a>
 
-    <p>
-        Turn your imagination into beautiful children's stories.
-    </p>
+            <a href="#">📂 Projects</a>
 
-    <textarea
-        id="storyInput"
-        placeholder="Example: Sunny learns to share with friends..."></textarea>
+            <a href="#">👶 Characters</a>
 
-    <button id="generateBtn">
-        ✨ Save Story
-    </button>
+            <a href="#">🎬 Episodes</a>
 
-</section>
+            <a href="#">🎵 Songs</a>
 
-<section class="workspace">
+            <a href="#">🖼 Storyboards</a>
 
-    <h2>📚 My Story Ideas</h2>
+            <a href="#">⚙ Settings</a>
 
-    <div id="storyList">
-        <div id="episodeOutput"></div>
+        </nav>
+
+    </aside>
+
+    <main class="content">
+<header class="topbar">
+
+    <div>
+        <h1>Welcome back, Cynthia 👋</h1>
+        <p>Create amazing children's stories with AI.</p>
+    </div>
+
+    <div class="top-actions">
+
+        <input
+            type="text"
+            placeholder="🔍 Search projects..."
+            id="searchInput">
+
+        <button id="newProject">
+            ✨ New Project
+        </button>
 
     </div>
 
-</section>
+</header>
 
-<section class="features">
+        <section class="stats">
 
-    <div class="card">
-        🎬
-        <h2>Story Generator</h2>
-        <p>Create complete stories.</p>
+            <div class="card">
+
+                <h3>Projects</h3>
+
+                <h1 id="projectCount">0</h1>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Characters</h3>
+
+                <h1>0</h1>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Episodes</h3>
+
+                <h1>0</h1>
+
+            </div>
+
+        </section>
+
+        <section>
+
+            <h2>Recent Projects</h2>
+
+            <div id="projectList"></div>
+
+        </section>
+
+    </main>
+
+</div>
+<!-- Create Project Modal -->
+<div id="projectModal" class="modal hidden">
+
+    <div class="modal-content">
+
+        <h2>✨ Create New Project</h2>
+
+        <input
+            type="text"
+            id="projectName"
+            placeholder="Project Name">
+
+        <select id="storyType">
+            <option>Adventure</option>
+            <option>Educational</option>
+            <option>Bedtime Story</option>
+            <option>Bible Story</option>
+            <option>Learning Song</option>
+        </select>
+
+        <select id="ageGroup">
+            <option>2–4 Years</option>
+            <option>5–7 Years</option>
+            <option>8–10 Years</option>
+        </select>
+
+        <select id="style">
+            <option>Pixar 3D</option>
+            <option>Disney Style</option>
+            <option>Cartoon</option>
+            <option>Anime</option>
+        </select>
+
+        <div class="buttons">
+
+            <button id="cancelBtn">Cancel</button>
+
+            <button id="createBtn">
+                Create Project
+            </button>
+
+        </div>
+
     </div>
 
-    <div class="card">
-        🎵
-        <h2>Song Writer</h2>
-        <p>Generate catchy nursery songs.</p>
-    </div>
-
-    <div class="card">
-        🎨
-        <h2>Character Creator</h2>
-        <p>Create consistent characters.</p>
-    </div>
-
-</section>
-
-<footer>
-
-Made with ❤️ by Cynthia
-
-</footer>
-
+</div>
 <script src="js/script.js"></script>
 
 </body>
